@@ -37,12 +37,16 @@ def build_vector_store():
         )
 
     # Create embeddings using Gemini
+    print("Creating OpenAI embeddings...")
     embeddings = OpenAIEmbeddings(
         model="text-embedding-3-small"
     )
+    print("Embeddings object created...")
 
     # Build FAISS index from documents
     vector_store = FAISS.from_documents(documents, embeddings)
+    
+    print("FAISS index created...")
 
     print(f"Memory built! {len(documents)} patient records stored.")
     return vector_store
