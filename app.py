@@ -1,4 +1,6 @@
 import streamlit as st
+st.title("Test App")
+st.success("Streamlit is working")
 from agent import build_agent
 
 st.set_page_config(
