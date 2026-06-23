@@ -2,6 +2,7 @@
 # FAISS memory — stores patient records so AI can search them
 
 import os
+os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"
 from dotenv import load_dotenv
 from langchain_openai import OpenAIEmbeddings
 from langchain_community.vectorstores import FAISS

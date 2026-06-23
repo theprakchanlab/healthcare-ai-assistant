@@ -15,9 +15,13 @@ load_dotenv()
 print("OpenAI Key Loaded:", bool(os.getenv("OPENAI_API_KEY")))
 
 # Build FAISS memory once when agent starts
-print("Loading patient memory...")
-vector_store = build_vector_store()
-print("Memory ready!")
+def build_agent():
+
+    print("Loading patient memory...")
+    vector_store = build_vector_store()
+    print("Memory ready!")
+
+    tools = [get_patient_history, book_appointment, search_disease_info]
 
 # ─────────────────────────────────────────
 # TOOL 1 — Get Patient History
